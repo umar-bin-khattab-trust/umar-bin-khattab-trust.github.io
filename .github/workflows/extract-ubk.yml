@@ -1,0 +1,31 @@
+name: Extract UBK update
+on:
+  push:
+    paths:
+      - ubk-update.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract update zip preserving assets and .nojekyll
+        run: |
+          mkdir -p /tmp/ubk
+          unzip -o ubk-update.zip -d /tmp/ubk
+          src=/tmp/ubk
+          if [ ! -f "$src/index.html" ]; then
+            d=$(find /tmp/ubk -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$d" ]; then src=$(dirname "$d"); fi
+          fi
+          rm -f *.html *.css *.js
+          cp -a "$src"/. .
+          rm -f ubk-update.zip .github/workflows/extract-ubk.yml
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy UBK update" || echo "No changes"
+          git push
