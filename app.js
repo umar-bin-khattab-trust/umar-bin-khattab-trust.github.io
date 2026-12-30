@@ -35,7 +35,7 @@ $$('img.cycle').forEach((img,idx)=>{
   const list=imgs.slice(0,12);
   const track=document.createElement('span'); track.className='track';
   [...list,...list].forEach(src=>{const im=document.createElement('img');im.src=src;im.alt=img.alt;im.loading='lazy';track.appendChild(im);});
-  let pos=0;setInterval(()=>{pos++;track.style.transform=`translateX(${-pos*100}%)`;if(pos>=list.length){setTimeout(()=>{track.style.transition='none';pos=0;track.style.transform='translateX(0)';requestAnimationFrame(()=>track.style.transition='');},900);}},4200+idx*350);
+  let pos=0;setInterval(()=>{pos++;track.style.transform=`translateX(${-pos*100}%)`;if(pos>=list.length){setTimeout(()=>{track.style.transition='none';pos=0;track.style.transform='translateX(0)';requestAnimationFrame(()=>track.style.transition='');},900);}},3500+idx*300);
   img.replaceWith(track);
 });
 // lightbox
