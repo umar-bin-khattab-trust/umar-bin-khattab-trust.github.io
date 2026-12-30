@@ -1,0 +1,39 @@
+name: Deploy UBK update3
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/deploy-update3.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract update3 and clean up
+        run: |
+          set -e
+          unzip -l ubk-update3.zip
+          rm -rf /tmp/ubk-extract && mkdir -p /tmp/ubk-extract
+          unzip -o ubk-update3.zip -d /tmp/ubk-extract
+          rm -rf /tmp/ubk-extract/__MACOSX
+          shopt -s dotglob nullglob
+          entries=(/tmp/ubk-extract/*)
+          src=/tmp/ubk-extract
+          if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then
+            base=$(basename "${entries[0]}")
+            if [ "$base" != "assets" ] && [ "$base" != ".github" ]; then
+              src="${entries[0]}"
+            fi
+          fi
+          cp -a "$src"/. ./
+          rm -f ubk-update3.zip .github/workflows/deploy-update3.yml
+          test -d assets
+          test -f .nojekyll || touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --quiet || git commit -m "Deploy UBK update3"
+          git push
