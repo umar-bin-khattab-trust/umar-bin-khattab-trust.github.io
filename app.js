@@ -19,7 +19,7 @@ if(slides.length){
   const dots=$$('.dots button');
   slides.forEach(s=>{const im=s.querySelector('img');if(im)s.style.setProperty('--bg',`url("${im.getAttribute('src')}")`);});
   function show(n){i=(n+slides.length)%slides.length;$('.slides').style.transform=`translateX(${-i*100}%)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i));}
-  function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),4000);}
+  function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),5500);}
   $('.carbtn.next').addEventListener('click',()=>{show(i+1);restart();});
   $('.carbtn.prev').addEventListener('click',()=>{show(i-1);restart();});
   let x0=null; const car=$('.carousel');
@@ -27,12 +27,17 @@ if(slides.length){
   car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));restart();}x0=null;},{passive:true});
   show(0);restart();
 }
-// mihrab box image cycling
+// mihrab box image cycling: continuous right-to-left slide
 $$('img.cycle').forEach((img,idx)=>{
   let imgs=[]; try{imgs=JSON.parse(img.dataset.imgs||'[]');}catch(e){}
-  if(imgs.length<2)return; let k=0;
-  const arch=img.closest('.arch');const setbg=()=>arch&&arch.style.setProperty('--bg',`url("${img.getAttribute('src')}")`);setbg();
-  setInterval(()=>{const nxt=imgs[(k+1)%imgs.length];const pre=new Image();pre.onload=()=>{k=(k+1)%imgs.length;img.style.opacity=0;setTimeout(()=>{img.src=nxt;setbg();img.style.opacity=1;},500);};pre.src=nxt;},3800+idx*450);
+  if(imgs.length<2)return;
+  const arch=img.closest('.arch'); if(!arch)return;
+  const list=imgs.slice(0,12);
+  const track=document.createElement('span'); track.className='track';
+  [...list,...list].forEach(src=>{const im=document.createElement('img');im.src=src;im.alt=img.alt;im.loading='lazy';track.appendChild(im);});
+  track.style.animationDuration=(list.length*4.5)+'s';
+  track.style.animationDelay=(-idx*2.3)+'s';
+  img.replaceWith(track);
 });
 // lightbox
 const lb=$('#lightbox'),lbi=$('#lbImg');
