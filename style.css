@@ -83,3 +83,39 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:1.6rem 1r
 .lightbox img{max-width:96vw;max-height:92vh;border-radius:12px}
 #lbClose{position:absolute;top:1rem;right:1rem;font-size:1.4rem;background:#fff;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer}
 @media(max-width:560px){.brand b{font-size:.9rem}.donatebtn{padding:.5rem .7rem}.gallery{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.gcell img,.gcell video{height:150px}}
+/* Colour palette: green kept, with navy, maroon, gold, blue and rose */
+body{background:linear-gradient(180deg,#fdf8ec 0,#eef6fb 45%,#fdf0f3 100%);color:#263238}
+.top{background:linear-gradient(90deg,#fff8e6,#e8f5ee 55%,#e3f0fb)}
+.brand b{color:#123a5f}
+.brand small{color:#8e2f4f}
+.donatebtn{background:linear-gradient(135deg,#2e9e5b,#177245)}
+.hero h1,.pagehead h1{color:#123a5f}
+.tag{color:#8e2f4f}
+h2{color:#6d4a9e}
+.section.alt:nth-of-type(odd) h2{color:#1565c0}
+.btn{background:linear-gradient(135deg,#1976d2,#0d4f8b)}
+.btn.ghost{background:transparent;color:#8e2f4f;border-color:#8e2f4f}
+a{color:#1565c0}
+.workname{color:var(--accent)}
+.workname small{color:#546e7a}
+.arch{box-shadow:0 6px 18px #0002}
+.slide figcaption b{color:#8e2f4f}
+.chips span:nth-child(1){color:#2e7d4f;border-color:#2e7d4f}
+.chips span:nth-child(2){color:#1565c0;border-color:#1565c0}
+.chips span:nth-child(3){color:#b07d2b;border-color:#b07d2b}
+.chips span:nth-child(4){color:#8e2f4f;border-color:#8e2f4f}
+.chips span:nth-child(5){color:#6d4a9e;border-color:#6d4a9e}
+.card{border-top:5px solid #2e9e5b}
+.card:nth-child(2){border-top-color:#1976d2}
+.card:nth-child(3){border-top-color:#e8a13a}
+.card:nth-child(4){border-top-color:#c0507a}
+.card h3{color:#123a5f}
+.card .big{color:#8e2f4f}
+.drawer a:nth-child(odd){color:#123a5f}
+.drawer a:nth-child(even){color:#8e2f4f}
+footer{background:linear-gradient(90deg,#123a5f,#17573a);color:#f5f8f5}
+footer a,footer h4{color:#ffd98a}
+.copy{color:#d7e6dc}
+html[data-theme=dark] body{background:#1c2420;color:#eef3ee}
+html[data-theme=dark] .brand b{color:#cfe6ff}
+html[data-theme=dark] .hero h1,html[data-theme=dark] .pagehead h1{color:#cfe6ff}
