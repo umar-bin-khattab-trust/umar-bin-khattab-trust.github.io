@@ -152,3 +152,4 @@ main{max-width:none;width:100%;padding:0 .7rem 2rem}
 .arch .track{display:flex;height:100%;animation:slideRTL linear infinite;will-change:transform}
 .arch .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover}
 @keyframes slideRTL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.brand img{width:54px;height:54px;border:2px solid #b07d2b}
