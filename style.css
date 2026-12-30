@@ -168,3 +168,6 @@ main{max-width:none;width:100%;padding:0 .7rem 2rem}
 .arch{padding:5px;background:var(--accent)}
 .arch .track{height:100%;background:#fff}
 .arch .track img{object-fit:cover}
+/* premium round logo in header */
+.brand img{border-radius:50%;border:2px solid #c9a24b;box-shadow:0 3px 10px #123a5f33;background:#fff;padding:2px}
+footer img{border-radius:50%}
