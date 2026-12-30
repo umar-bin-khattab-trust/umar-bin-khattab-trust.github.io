@@ -175,3 +175,9 @@ footer img{border-radius:50%}
 .slide img{height:min(68vh,560px);object-fit:contain;background:#f7f3e8}
 .carousel{height:auto!important}
 .arch>img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+/* header: logo left, menu+light right, no top Donate */
+.donate-top{display:none!important}
+header.topbar{justify-content:space-between}
+.brand{order:1;margin-right:auto}
+#menuBtn{order:3}
+#themeBtn{order:2}
