@@ -119,3 +119,25 @@ footer a,footer h4{color:#ffd98a}
 html[data-theme=dark] body{background:#1c2420;color:#eef3ee}
 html[data-theme=dark] .brand b{color:#cfe6ff}
 html[data-theme=dark] .hero h1,html[data-theme=dark] .pagehead h1{color:#cfe6ff}
+/* v2: small Alkhidmat-style boxes, pictures fill the box, stronger colours */
+body{background:#f7f3e8}
+.top{background:#fff;box-shadow:0 2px 12px #123a5f22}
+.slide::before{display:none}
+.slide img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+@media(min-width:700px){.slide img{aspect-ratio:16/10;object-position:center}}
+.workgrid{grid-template-columns:repeat(3,1fr);gap:.8rem}
+@media(min-width:700px){.workgrid{grid-template-columns:repeat(5,1fr)}}
+.arch{padding:0;border-width:2px;aspect-ratio:4/5;background:#fff}
+.arch::before{display:none}
+.arch img{object-fit:cover;width:100%;height:100%}
+.workname{font-size:.86rem;margin-top:.35rem}
+.workname small{font-size:.72rem}
+h2{color:#123a5f;border-bottom:3px solid #e8a13a;display:inline-block;padding-bottom:.15rem}
+.section.alt{background:#fff;border-top:5px solid #8e2f4f;box-shadow:0 4px 18px #123a5f14}
+.hero h1{color:#123a5f}.tag{color:#b07d2b}
+footer{background:#0e2c47;color:#eef4fa}
+footer h4{color:#ffd98a}footer a{color:#9fd8ff}
+.floatwa,.floatcall{width:52px;height:52px;bottom:.9rem;box-shadow:0 6px 18px #0005}
+.floatwa{right:.8rem;background:#25d366}
+.floatcall{right:4.7rem;background:#1565c0}
+.floatwa svg,.floatcall svg{width:30px;height:30px}
