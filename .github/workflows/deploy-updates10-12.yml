@@ -1,0 +1,45 @@
+name: Deploy UBK updates10-12
+on:
+  push:
+    paths:
+      - ".github/workflows/deploy-updates10-12.yml"
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract updates 10 11 12 in order preserving assets and .nojekyll
+        run: |
+          set -e
+          cp .nojekyll /tmp/nojekyll.bak 2>/dev/null || touch /tmp/nojekyll.bak
+          for N in 10 11 12; do
+            echo "=== update$N ==="
+            ls -lh ubk-update$N.zip
+            unzip -l ubk-update$N.zip
+            rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+            unzip -o ubk-update$N.zip -d /tmp/unpack
+            SRC=/tmp/unpack
+            if [ ! -f "$SRC/index.html" ] && [ ! -f "$SRC/style.css" ]; then
+              CAND=$(find /tmp/unpack -mindepth 1 -maxdepth 1 -type d | head -n 1)
+              COUNT=$(find /tmp/unpack -mindepth 1 -maxdepth 1 | wc -l)
+              if [ "$COUNT" = "1" ] && [ -n "$CAND" ]; then SRC="$CAND"; fi
+            fi
+            echo "Source dir: $SRC"
+            find "$SRC" -maxdepth 3 -type f | sort
+            cp -a "$SRC"/. ./
+          done
+          cp /tmp/nojekyll.bak .nojekyll
+          test -d assets && echo "assets preserved: $(find assets -type f | wc -l) files"
+          ls -l assets || true
+          grep -R -i "og:image\|og:title\|share-logo\|logo" --include="*.html" . | head -n 80 || true
+          rm -f ubk-update10.zip ubk-update11.zip ubk-update12.zip .github/workflows/deploy-updates10-12.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Deploy UBK updates10-12"
+          git push
