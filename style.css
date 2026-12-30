@@ -181,3 +181,5 @@ header.topbar{justify-content:space-between}
 .brand{order:1;margin-right:auto}
 #menuBtn{order:3}
 #themeBtn{order:2}
+
+.donatebtn{display:none!important}
