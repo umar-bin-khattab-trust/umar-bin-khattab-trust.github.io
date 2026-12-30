@@ -171,3 +171,6 @@ main{max-width:none;width:100%;padding:0 .7rem 2rem}
 /* premium round logo in header */
 .brand img{border-radius:50%;border:2px solid #c9a24b;box-shadow:0 3px 10px #123a5f33;background:#fff;padding:2px}
 footer img{border-radius:50%}
+/* v7 uniform banner size, complete picture */
+.slide img{height:min(68vh,560px);object-fit:contain;background:#f7f3e8}
+.carousel{height:auto!important}
