@@ -153,3 +153,8 @@ main{max-width:none;width:100%;padding:0 .7rem 2rem}
 .arch .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover}
 @keyframes slideRTL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .brand img{width:54px;height:54px;border:2px solid #b07d2b}
+/* v4 Edhi-style: banner complete full width, natural height; boxes step one picture */
+.carousel{overflow:hidden;transition:height .6s ease}
+.slides{align-items:flex-start}
+.slide img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.arch .track{animation:none;transition:transform .85s cubic-bezier(.4,0,.2,1)}
