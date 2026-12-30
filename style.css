@@ -174,3 +174,4 @@ footer img{border-radius:50%}
 /* v7 uniform banner size, complete picture */
 .slide img{height:min(68vh,560px);object-fit:contain;background:#f7f3e8}
 .carousel{height:auto!important}
+.arch>img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}

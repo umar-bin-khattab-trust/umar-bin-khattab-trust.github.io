@@ -27,16 +27,17 @@ if(slides.length){
   car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));restart();}x0=null;},{passive:true});
   show(0);restart();
 }
-// mihrab box image cycling: continuous right-to-left slide
+// mihrab box image cycling: all folder pictures step by step
 $$('img.cycle').forEach((img,idx)=>{
   let imgs=[]; try{imgs=JSON.parse(img.dataset.imgs||'[]');}catch(e){}
   if(imgs.length<2)return;
-  const arch=img.closest('.arch'); if(!arch)return;
-  const list=imgs;
-  const track=document.createElement('span'); track.className='track';
-  [...list,...list].forEach(src=>{const im=document.createElement('img');im.src=src;im.alt=img.alt;im.loading='eager';track.appendChild(im);});
-  let pos=0;setInterval(()=>{pos++;track.style.transform=`translateX(${-pos*100}%)`;if(pos>=list.length){setTimeout(()=>{track.style.transition='none';pos=0;track.style.transform='translateX(0)';requestAnimationFrame(()=>track.style.transition='');},900);}},3500+idx*300);
-  img.replaceWith(track);
+  let pos=0;
+  setInterval(()=>{
+    pos=(pos+1)%imgs.length;
+    const next=new Image();
+    next.onload=()=>{img.style.opacity='0.25';setTimeout(()=>{img.src=imgs[pos];img.style.opacity='1';},250);};
+    next.src=imgs[pos];
+  },3500+idx*300);
 });
 // lightbox
 const lb=$('#lightbox'),lbi=$('#lbImg');
