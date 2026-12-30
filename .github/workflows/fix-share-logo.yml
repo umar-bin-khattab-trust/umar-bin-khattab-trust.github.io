@@ -1,0 +1,28 @@
+name: Fix UBK share-logo location
+on:
+  push:
+    paths:
+      - ".github/workflows/fix-share-logo.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move final share-logo into assets
+        run: |
+          set -e
+          ls -l share-logo.jpg assets/share-logo.jpg style.css index.html .nojekyll
+          mv -f share-logo.jpg assets/share-logo.jpg
+          ls -l assets
+          grep -i "og:image" index.html
+          grep -i "og:title" index.html || true
+          rm -f .github/workflows/fix-share-logo.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy UBK update11 final share-logo to assets"
+          git push
