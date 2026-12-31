@@ -19,7 +19,7 @@ if(slides.length){
   const dots=$$('.dots button');
   slides.forEach(s=>{const im=s.querySelector('img');if(im)s.style.setProperty('--bg',`url("${im.getAttribute('src')}")`);});
   function show(n){i=(n+slides.length)%slides.length;$('.slides').style.transform=`translateX(${-i*100}%)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i));}
-  function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),5500);}
+  function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),3000);}
   $('.carbtn.next').addEventListener('click',()=>{show(i+1);restart();});
   $('.carbtn.prev').addEventListener('click',()=>{show(i-1);restart();});
   let x0=null; const car=$('.carousel');
@@ -35,9 +35,9 @@ $$('img.cycle').forEach((img,idx)=>{
   setInterval(()=>{
     pos=(pos+1)%imgs.length;
     const next=new Image();
-    next.onload=()=>{img.style.opacity='0.25';setTimeout(()=>{img.src=imgs[pos];img.style.opacity='1';},250);};
+    next.onload=()=>{img.src=imgs[pos];};
     next.src=imgs[pos];
-  },3500+idx*300);
+  },2000+idx*150);
 });
 // lightbox
 const lb=$('#lightbox'),lbi=$('#lbImg');

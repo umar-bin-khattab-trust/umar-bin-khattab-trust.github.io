@@ -207,3 +207,5 @@ header.topbar{justify-content:space-between}
 .arch>img{clip-path:none!important;border-radius:50% 50% 14px 14px/28% 28% 14px 14px}
 .work-card:last-child .arch{border-radius:50% 50% 18px 18px/18% 18% 18px 18px!important}
 .work-card:last-child .arch>img{border-radius:50% 50% 14px 14px/18% 18% 14px 14px}
+.arch>img{width:100%;height:100%;object-fit:cover;display:block}
+.slide img{width:100%;height:100%;object-fit:contain}
