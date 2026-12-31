@@ -195,3 +195,5 @@ header.topbar{justify-content:space-between}
 .arch{clip-path:polygon(50% 0,100% 16%,100% 100%,0 100%,0 16%)!important;padding:3px!important}
 .work-card:last-child{grid-column:1/-1}
 .work-card:last-child .arch{height:min(56vw,420px);clip-path:none!important;border-radius:18px}
+.workbox:last-child{grid-column:1/-1}
+.workbox:last-child .arch{height:min(56vw,420px);clip-path:none!important;border-radius:18px}
