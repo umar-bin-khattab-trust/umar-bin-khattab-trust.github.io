@@ -1,0 +1,37 @@
+name: Deploy update38
+on:
+  push:
+    paths:
+      - 'ubk-update38.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract update38 to root
+        run: |
+          set -e
+          test -f ubk-update38.zip
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -o ubk-update38.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX
+          src=/tmp/extract
+          if [ ! -f "$src/index.html" ]; then
+            inner=$(find "$src" -mindepth 2 -maxdepth 2 -name index.html | head -n 1)
+            if [ -n "$inner" ]; then src=$(dirname "$inner"); fi
+          fi
+          ls -la "$src"
+          cp -a "$src"/. ./
+          rm -f ubk-update38.zip
+          rm -f .github/workflows/deploy-update38.yml
+          test -d assets
+          test -f .nojekyll || touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy ubk-update38" || echo "No changes to commit"
+          git push
