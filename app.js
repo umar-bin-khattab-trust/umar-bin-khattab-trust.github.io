@@ -14,18 +14,30 @@ scrim&&scrim.addEventListener('click',()=>menu(false));
 // carousel
 const slides=$$('.slide');
 if(slides.length){
-  let i=0,timer; const dotsBox=$('.dots');
-  slides.forEach((_,n)=>{const b=document.createElement('button');b.setAttribute('aria-label','Banner '+(n+1));b.addEventListener('click',()=>{show(n);restart();});dotsBox.appendChild(b);});
+  // Seamless forward loop: clone last banner before first and first banner after last,
+  // so after the last banner the first one slides in forwards (never rewinds back).
+  const track=$('.slides'),N=slides.length;
+  const firstClone=slides[0].cloneNode(true),lastClone=slides[N-1].cloneNode(true);
+  [firstClone,lastClone].forEach(c=>{c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(a=>a.tabIndex=-1);});
+  track.appendChild(firstClone);track.insertBefore(lastClone,slides[0]);
+  let pos=1,timer; const dotsBox=$('.dots');
+  slides.forEach((_,n)=>{const b=document.createElement('button');b.setAttribute('aria-label','Banner '+(n+1));b.addEventListener('click',()=>{go(n+1);restart();});dotsBox.appendChild(b);});
   const dots=$$('.dots button');
-  function loadSlide(n){const im=slides[(n+slides.length)%slides.length].querySelector('img');if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}}
-  function show(n){i=(n+slides.length)%slides.length;loadSlide(i);loadSlide(i+1);$('.slides').style.transform=`translateX(${-i*100}%)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i));}
-  function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),3000);}
-  $('.carbtn.next').addEventListener('click',()=>{show(i+1);restart();});
-  $('.carbtn.prev').addEventListener('click',()=>{show(i-1);restart();});
+  function loadAt(p){const el=track.children[p];const im=el&&el.querySelector('img');if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}}
+  function paint(animate){track.style.transition=animate?'':'none';track.style.transform=`translateX(${-pos*100}%)`;const cur=((pos-1)%N+N)%N;dots.forEach((d,k)=>d.classList.toggle('on',k===cur));loadAt(pos);loadAt(pos+1);}
+  function go(p){if(pos<0||pos>N+1){pos=((pos-1)%N+N)%N+1;paint(false);}pos=Math.max(0,Math.min(N+1,p));paint(true);}
+  track.addEventListener('transitionend',e=>{
+    if(e.propertyName!=='transform')return;
+    if(pos===N+1){pos=1;paint(false);}       // first-banner clone reached -> jump silently to real first
+    else if(pos===0){pos=N;paint(false);}    // last-banner clone reached -> jump silently to real last
+  });
+  function restart(){clearInterval(timer);timer=setInterval(()=>go(pos+1),3000);}
+  $('.carbtn.next').addEventListener('click',()=>{go(pos+1);restart();});
+  $('.carbtn.prev').addEventListener('click',()=>{go(pos-1);restart();});
   let x0=null; const car=$('.carousel');
   car.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-  car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));restart();}x0=null;},{passive:true});
-  show(0);restart();
+  car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(pos+(dx<0?1:-1));restart();}x0=null;},{passive:true});
+  paint(false);restart();
 }
 // mihrab box image cycling: lists deferred in cycle.json, only visible boxes move
 (function(){
